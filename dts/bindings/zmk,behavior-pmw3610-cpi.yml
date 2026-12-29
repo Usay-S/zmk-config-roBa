@@ -1,0 +1,13 @@
+description: Change the PMW3610 pointer CPI at runtime
+
+compatible: "zmk,behavior-pmw3610-cpi"
+
+include: zero_param.yaml
+
+properties:
+  step:
+    type: int
+    required: true
+    description: |
+      CPI added on each key press. Use a multiple of 200.
+      Use a negative value, e.g. <(-200)>, to decrease the CPI.

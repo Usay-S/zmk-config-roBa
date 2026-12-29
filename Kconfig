@@ -28,6 +28,20 @@ config PMW3610_CPI
     help
       Default CPI value, with 200 step
 
+config PMW3610_CPI_MIN
+    int "Lowest pointer CPI selectable at runtime"
+    default 200
+    range 200 3200
+    help
+      Lower limit for the zmk,behavior-pmw3610-cpi behavior, with 200 step
+
+config PMW3610_CPI_MAX
+    int "Highest pointer CPI selectable at runtime"
+    default 3200
+    range 200 3200
+    help
+      Upper limit for the zmk,behavior-pmw3610-cpi behavior, with 200 step
+
 config PMW3610_CPI_DIVIDOR
     int "PMW3610's default CPI dividor"
     default 1
