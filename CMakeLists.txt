@@ -1,0 +1,5 @@
+if(CONFIG_ROBA_PROFILE_LAYER)
+  zephyr_library()
+  zephyr_library_sources(src/profile_layer.c)
+  zephyr_include_directories(${APPLICATION_SOURCE_DIR}/include)
+endif()

@@ -1,0 +1,15 @@
+config ROBA_PROFILE_LAYER
+    bool "Keep a base layer active while output goes to a given Bluetooth profile"
+    depends on ZMK_BLE && (!ZMK_SPLIT || ZMK_SPLIT_ROLE_CENTRAL)
+
+if ROBA_PROFILE_LAYER
+
+config ROBA_PROFILE_LAYER_PROFILE
+    int "Bluetooth profile index (same number as BT_SEL)"
+    default 1
+
+config ROBA_PROFILE_LAYER_LAYER
+    int "Layer to keep active"
+    default 1
+
+endif
