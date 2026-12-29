@@ -146,6 +146,31 @@
             tap-ms = <20>;
         };
 
+        // iPad用のSpace: Cmd+Space => 入力言語の切り替え(Ctrl+Space)
+        ipad_space: ipad_space {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&ipad_space_ctrl>, <&kp LC(SPACE)>;
+            mods = <(MOD_LGUI|MOD_RGUI)>;
+        };
+
+        // iPad用のSpace: Ctrl+Space => 検索(Cmd+Space)
+        ipad_space_ctrl: ipad_space_ctrl {
+            compatible = "zmk,behavior-mod-morph";
+            #binding-cells = <0>;
+            bindings = <&kp SPACE>, <&kp LG(SPACE)>;
+            mods = <(MOD_LCTL|MOD_RCTL)>;
+        };
+
+        // 長押しでレイヤー、短押しで ipad_space (2つ目の引数は使わないので0)
+        lt_ipad_space: lt_ipad_space {
+            compatible = "zmk,behavior-hold-tap";
+            #binding-cells = <2>;
+            flavor = "tap-preferred";
+            tapping-term-ms = <200>;
+            bindings = <&mo>, <&ipad_space>;
+        };
+
         // トラックボールの速度(CPI)を200刻みで変更
         cpi_up: cpi_up {
             compatible = "zmk,behavior-pmw3610-cpi";
@@ -181,7 +206,7 @@
 &trans                &trans                &trans                &trans                &trans                                                                &trans                &trans                &trans                &trans                &trans
 &trans                &trans                &trans                &trans                &trans                &kp LS(LG(NUMBER_4))      &trans                &trans                &trans                &trans                &trans                &trans
 &trans                &trans                &trans                &trans                &trans                &lt 7 LG(A)               &trans                &trans                &trans                &trans                &trans                &trans
-&kp LEFT_GUI          &kp LCTRL             &trans                &trans                &trans                &trans                    &trans                &trans                                                                                  &trans
+&kp LEFT_GUI          &kp LCTRL             &trans                &trans                &lt_ipad_space 3 0    &trans                    &trans                &trans                                                                                  &trans
             >;
 
             sensor-bindings = <&scroll_up_down>;
