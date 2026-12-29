@@ -196,7 +196,7 @@
 &kp LCTRL         &kp LEFT_WIN  &kp LEFT_ALT  &lt_to_layer_0 6 SLASH     &lt 3 SPACE  &lt_to_layer_0 4 TAB      &kp BACKSPACE  &lt 2 ENTER                             &kp DEL
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
         // iPad(BT_SEL 1)接続中の土台。&trans のキーは default_layer と同じ動作
@@ -209,7 +209,7 @@
 &kp LEFT_GUI          &kp LCTRL             &trans                &trans                &lt_ipad_space 3 0    &trans                    &trans                &trans                                                                                  &trans
             >;
 
-            sensor-bindings = <&inc_dec_kp C_VOLUME_UP C_VOLUME_DOWN>;
+            sensor-bindings = <&inc_dec_kp C_VOLUME_DOWN C_VOLUME_UP>;
         };
 
         FUNCTION {
